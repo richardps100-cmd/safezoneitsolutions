@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeZone IT Solutions — Infraestrutura de TI &amp; Segurança</title>
+<meta name="description" content="Migração e estruturação de redes, servidores Windows/Linux, firewalls, licenciamento de software e aluguel de equipamentos. Cloud ou on-premise.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpolygon points='60,7 105.5,33.5 105.5,86.5 60,113 14.5,86.5 14.5,33.5' fill='%230B1730' stroke='%232F6FED' stroke-width='4'/%3E%3Cpath d='M48,58 V46 a12,12 0 0 1 24,0 V58' fill='none' stroke='%23F4F7FC' stroke-width='8' stroke-linecap='round'/%3E%3Crect x='40' y='56' width='40' height='34' rx='7' fill='%23F4F7FC'/%3E%3Ccircle cx='60' cy='70' r='3' fill='%2345E0C9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+
+  /* ===== Tokens ===== */
+  :root{
+    --navy-950:#060B16;
+    --navy-900:#0B1730;
+    --navy-850:#0F1D3A;
+    --navy-800:#122142;
+    --navy-700:#16315E;
+    --blue-600:#2F6FED;
+    --blue-400:#5EA1FF;
+    --cyan-400:#45E0C9;
+    --ink-50:#F4F7FC;
+    --slate-300:#A9B6CC;
+    --slate-400:#8C9AB5;
+    --slate-600:#5B6B89;
+
+    --font-display:'Space Grotesk', Arial, sans-serif;
+    --font-body:'Inter', Arial, sans-serif;
+    --font-mono:'JetBrains Mono', 'Courier New', monospace;
+
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink-50);
+    color:var(--navy-900);
+    font-family:var(--font-body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{margin:0;padding:0;list-style:none;}
+  h1,h2,h3{font-family:var(--font-display);margin:0;line-height:1.12;letter-spacing:-0.01em;}
+  p{margin:0;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  section{position:relative;}
+
+  :focus-visible{outline:2.5px solid var(--cyan-400);outline-offset:3px;border-radius:4px;}
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--blue-600);
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px;height:7px;border-radius:50%;
+    background:var(--cyan-400);
+    box-shadow:0 0 0 3px rgba(69,224,201,0.25);
+  }
+  section.on-dark .eyebrow{color:var(--blue-400);}
+
+  /* ===== Buttons ===== */
+  .btn{
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:15px;
+    padding:13px 24px;
+    border-radius:9px;
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    border:1.5px solid transparent;
+    cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--blue-600);color:var(--ink-50);box-shadow:0 10px 24px -10px rgba(47,111,237,0.7);}
+  .btn-primary:hover{background:#3d7af5;}
+  .btn-ghost-dark{border-color:rgba(244,247,252,0.25);color:var(--ink-50);}
+  .btn-ghost-dark:hover{border-color:var(--blue-400);background:rgba(94,161,255,0.08);}
+  .btn-ghost-light{border-color:rgba(11,23,48,0.18);color:var(--navy-900);}
+  .btn-ghost-light:hover{border-color:var(--blue-600);background:rgba(47,111,237,0.06);}
+
+  /* ===== Header ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(6,11,22,0.78);
+    backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid rgba(244,247,252,0.08);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;max-width:var(--maxw);margin:0 auto;}
+  .nav-logo{display:flex;align-items:center;gap:11px;}
+  .nav-logo svg{width:34px;height:34px;}
+  .nav-logo-text{font-family:var(--font-display);font-weight:700;font-size:17px;color:var(--ink-50);letter-spacing:0.01em;}
+  .nav-logo-text span{display:block;font-family:var(--font-mono);font-weight:600;font-size:9px;letter-spacing:0.18em;color:var(--blue-400);margin-top:1px;}
+  .nav-links{display:flex;align-items:center;gap:30px;}
+  .nav-links a{font-size:14.5px;font-weight:500;color:var(--slate-300);transition:color .15s ease;}
+  .nav-links a:hover{color:var(--ink-50);}
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;color:var(--ink-50);}
+  .nav-cta .btn .short-label{display:none;}
+  @media (max-width:880px){
+    .nav-links{display:none;}
+    .nav-toggle{display:block;}
+    .nav-cta .btn .full-label{display:none;}
+    .nav-cta .btn .short-label{display:inline;}
+  }
+
+  /* mobile drawer */
+  .mobile-drawer{
+    display:none;
+    position:fixed;inset:0;top:64px;z-index:99;
+    background:var(--navy-950);
+    padding:18px 28px 28px;
+    border-top:1px solid rgba(244,247,252,0.08);
+  }
+  .mobile-drawer.open{display:block;}
+  .mobile-drawer a{display:block;padding:14px 0;font-size:16px;font-weight:600;color:var(--ink-50);border-bottom:1px solid rgba(244,247,252,0.08);}
+  .mobile-drawer a.btn{display:inline-flex;padding:13px 24px;border-bottom:none;border-radius:9px;}
+
+  /* ===== Hero ===== */
+  .hero{
+    background:radial-gradient(circle at 78% 18%, #102453 0%, var(--navy-900) 46%, var(--navy-950) 100%);
+    color:var(--ink-50);
+    padding:158px 0 100px;
+    overflow:hidden;
+    position:relative;
+  }
+  .hero-grid-bg{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(94,161,255,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(94,161,255,0.07) 1px, transparent 1px);
+    background-size:46px 46px;
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,0.9), transparent 78%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center;
+    position:relative;z-index:2;
+  }
+  .hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:700;margin:18px 0 20px;letter-spacing:-0.015em;}
+  .hero h1 em{font-style:normal;color:var(--blue-400);}
+  .hero-sub{font-size:17px;color:var(--slate-300);max-width:520px;margin-bottom:32px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px;}
+  .chip-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .chip{
+    font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:0.02em;
+    color:var(--slate-300);
+    border:1px solid rgba(244,247,252,0.16);
+    border-radius:7px;padding:7px 12px;
+    background:rgba(244,247,252,0.03);
+  }
+
+  /* hero visual: perimeter scan */
+  .hero-visual{position:relative;display:flex;align-items:center;justify-content:center;height:380px;}
+  .scan-ring{
+    position:absolute;border:1.5px solid rgba(94,161,255,0.35);
+    border-radius:50%;
+    animation:pulseRing 3.6s ease-out infinite;
+  }
+  .scan-ring.r1{width:160px;height:160px;animation-delay:0s;}
+  .scan-ring.r2{width:160px;height:160px;animation-delay:1.2s;}
+  .scan-ring.r3{width:160px;height:160px;animation-delay:2.4s;}
+  @keyframes pulseRing{
+    0%{width:160px;height:160px;opacity:0.85;border-color:rgba(69,224,201,0.55);}
+    100%{width:420px;height:420px;opacity:0;border-color:rgba(94,161,255,0);}
+  }
+  .hero-lock-badge{position:relative;z-index:3;width:168px;height:168px;filter:drop-shadow(0 18px 40px rgba(0,0,0,0.45));}
+  .hero-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--cyan-400);box-shadow:0 0 12px 2px rgba(69,224,201,0.7);}
+  @media (prefers-reduced-motion: reduce){
+    .scan-ring{animation:none;opacity:0.3;}
+  }
+  @media (max-width:920px){
+    .hero{padding:130px 0 70px;}
+    .hero-inner{grid-template-columns:1fr;gap:40px;}
+    .hero-visual{height:260px;order:-1;}
+    .hero-lock-badge{width:120px;height:120px;}
+  }
+
+  /* ===== Section spacing ===== */
+  .section-pad{padding:96px 0;}
+  .section-head{max-width:620px;margin-bottom:52px;}
+  .section-head h2{font-size:clamp(26px,3.2vw,38px);margin-top:14px;}
+  .on-dark{background:var(--navy-900);color:var(--ink-50);}
+  .on-dark .slate{color:var(--slate-300);}
+  .slate{color:var(--slate-600);}
+
+  /* ===== About ===== */
+  .about-grid{display:grid;grid-template-columns:1fr 0.85fr;gap:64px;align-items:start;}
+  .about-copy p{font-size:16.5px;color:var(--slate-600);margin-bottom:18px;max-width:540px;}
+  .check-list{display:flex;flex-direction:column;gap:16px;margin-top:8px;}
+  .check-list li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--navy-800);font-weight:500;}
+  .check-list svg{flex-shrink:0;width:20px;height:20px;margin-top:1px;color:var(--blue-600);}
+
+  .process-card{
+    background:var(--navy-900);color:var(--ink-50);
+    border-radius:18px;padding:34px 30px;
+  }
+  .process-step{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid rgba(244,247,252,0.1);}
+  .process-step:last-child{border-bottom:none;}
+  .process-num{font-family:var(--font-mono);font-size:13px;color:var(--cyan-400);font-weight:600;padding-top:2px;}
+  .process-step h3{font-size:15.5px;margin-bottom:5px;}
+  .process-step p{font-size:13.5px;color:var(--slate-300);}
+
+  @media (max-width:920px){.about-grid{grid-template-columns:1fr;}}
+
+  /* ===== Services ===== */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .svc-card{
+    background:var(--ink-50);
+    border:1px solid rgba(11,23,48,0.09);
+    border-radius:16px;padding:30px 26px;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .svc-card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -22px rgba(11,23,48,0.25);border-color:rgba(47,111,237,0.3);}
+  .svc-icon{
+    width:50px;height:50px;border-radius:12px;
+    background:var(--navy-900);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--cyan-400);
+    margin-bottom:20px;
+  }
+  .svc-icon svg{width:26px;height:26px;}
+  .svc-card h3{font-size:18px;margin-bottom:9px;}
+  .svc-card p{font-size:14.5px;color:var(--slate-600);}
+  @media (max-width:920px){.services-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:620px){.services-grid{grid-template-columns:1fr;}}
+
+  /* ===== Partners / Tech ===== */
+  .tech-strip{display:flex;flex-wrap:wrap;gap:14px;}
+  .tech-pill{
+    display:flex;align-items:center;gap:10px;
+    border:1px solid rgba(244,247,252,0.14);
+    border-radius:11px;padding:13px 20px;
+    background:rgba(244,247,252,0.03);
+  }
+  .tech-pill .mono-badge{
+    font-family:var(--font-mono);font-weight:700;font-size:12px;
+    width:30px;height:30px;border-radius:7px;
+    background:rgba(94,161,255,0.14);color:var(--blue-400);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .tech-pill span.label{font-size:14px;font-weight:500;color:var(--ink-50);}
+  .tech-note{margin-top:22px;font-size:13.5px;color:var(--slate-400);max-width:560px;}
+
+  /* ===== Contact ===== */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch;}
+  .console{
+    background:var(--navy-950);
+    border:1px solid rgba(244,247,252,0.1);
+    border-radius:16px;overflow:hidden;
+  }
+  .console-bar{display:flex;gap:7px;padding:13px 18px;border-bottom:1px solid rgba(244,247,252,0.08);}
+  .console-bar span{width:10px;height:10px;border-radius:50%;background:rgba(244,247,252,0.18);}
+  .console-body{padding:26px 28px;font-family:var(--font-mono);font-size:13.5px;color:var(--slate-300);}
+  .console-line{margin-bottom:16px;display:flex;flex-direction:column;gap:3px;}
+  .console-line .k{color:var(--cyan-400);}
+  .console-line a{color:var(--ink-50);font-weight:600;font-size:14.5px;transition:color .15s ease;}
+  .console-line a:hover{color:var(--blue-400);}
+
+  .contact-cta{
+    background:linear-gradient(155deg, var(--blue-600), #1d4fc4);
+    border-radius:16px;padding:38px 34px;
+    display:flex;flex-direction:column;justify-content:center;color:var(--ink-50);
+  }
+  .contact-cta h3{font-size:24px;margin-bottom:12px;}
+  .contact-cta p{font-size:14.5px;color:rgba(244,247,252,0.85);margin-bottom:24px;}
+  .contact-cta .btn-primary{background:var(--ink-50);color:var(--navy-900);}
+  .contact-cta .btn-primary:hover{background:#dfe7f7;}
+  @media (max-width:880px){.contact-grid{grid-template-columns:1fr;}}
+
+  /* ===== Footer ===== */
+  footer{background:var(--navy-950);color:var(--slate-400);padding:52px 0 30px;}
+  .footer-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:36px;border-bottom:1px solid rgba(244,247,252,0.08);}
+  .footer-logo{display:flex;align-items:center;gap:10px;}
+  .footer-logo svg{width:30px;height:30px;}
+  .footer-logo-text{font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--ink-50);}
+  .footer-tagline{font-size:13.5px;margin-top:10px;max-width:280px;}
+  .footer-cols{display:flex;gap:64px;flex-wrap:wrap;}
+  .footer-col h4{font-family:var(--font-mono);font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--slate-400);margin-bottom:14px;}
+  .footer-col a, .footer-col p{display:block;font-size:13.5px;color:var(--slate-300);margin-bottom:9px;}
+  .footer-col a:hover{color:var(--ink-50);}
+  .footer-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:22px;font-size:12.5px;}
+
+  /* reveal animation — only activates once JS confirms it can manage the state,
+     so content is never hidden for no-JS / reduced-motion / unsupported browsers */
+  html.js-reveal .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  html.js-reveal .reveal.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){html.js-reveal .reveal{opacity:1;transform:none;transition:none;}}
+
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header>
+  <div class="nav">
+    <a href="#topo" class="nav-logo">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="hg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1B3A6B"/><stop offset="100%" stop-color="#0E2142"/></linearGradient></defs>
+        <polygon points="60,7 105.5,33.5 105.5,86.5 60,113 14.5,86.5 14.5,33.5" fill="url(#hg1)" stroke="#4C8CFF" stroke-width="4"/>
+        <path d="M48,58 V46 a12,12 0 0 1 24,0 V58" fill="none" stroke="#F4F7FC" stroke-width="8" stroke-linecap="round"/>
+        <rect x="40" y="56" width="40" height="34" rx="7" fill="#F4F7FC"/>
+        <circle cx="60" cy="70" r="4.5" fill="#0E2142"/>
+        <rect x="57.5" y="73" width="5" height="9" rx="2" fill="#0E2142"/>
+        <circle cx="60" cy="70" r="2" fill="#45E0C9"/>
+      </svg>
+      <span class="nav-logo-text">SAFEZONE<span>IT SOLUTIONS</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#solucoes">Soluções</a>
+      <a href="#parceiros">Tecnologias</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="https://wa.me/5511970579405" target="_blank" rel="noopener">
+        <span class="full-label">Fale no WhatsApp</span><span class="short-label">WhatsApp</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#sobre">Sobre</a>
+  <a href="#solucoes">Soluções</a>
+  <a href="#parceiros">Tecnologias</a>
+  <a href="#contato">Contato</a>
+  <a class="btn btn-primary" style="margin-top:22px;justify-content:center;" href="https://wa.me/5511970579405" target="_blank" rel="noopener">Fale no WhatsApp</a>
+</div>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="topo">
+  <div class="hero-grid-bg"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow">MONITORAMENTO &amp; INFRAESTRUTURA DE TI</span>
+      <h1>Sua operação protegida, conectada e sempre <em>no ar</em>.</h1>
+      <p class="hero-sub">Cuidamos do projeto, da instalação e da manutenção da infraestrutura de redes, servidores e segurança da sua empresa — em nuvem ou on-premise, sem complicação.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/5511970579405" target="_blank" rel="noopener">Falar com um especialista</a>
+        <a class="btn btn-ghost-dark" href="#solucoes">Ver soluções</a>
+      </div>
+      <div class="chip-row">
+        <span class="chip">Windows &amp; Linux</span>
+        <span class="chip">Cloud &amp; On-Premise</span>
+        <span class="chip">Switch · Router · Firewall</span>
+        <span class="chip">Suporte multiplataforma</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="scan-ring r1"></div>
+      <div class="scan-ring r2"></div>
+      <div class="scan-ring r3"></div>
+      <svg class="hero-lock-badge" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="hg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1B3A6B"/><stop offset="100%" stop-color="#0A1730"/></linearGradient></defs>
+        <polygon points="60,7 105.5,33.5 105.5,86.5 60,113 14.5,86.5 14.5,33.5" fill="url(#hg2)" stroke="#5EA1FF" stroke-width="3.5"/>
+        <path d="M48,58 V46 a12,12 0 0 1 24,0 V58" fill="none" stroke="#F4F7FC" stroke-width="7" stroke-linecap="round"/>
+        <rect x="40" y="56" width="40" height="34" rx="7" fill="#F4F7FC"/>
+        <circle cx="60" cy="70" r="4.5" fill="#0A1730"/>
+        <rect x="57.5" y="73" width="5" height="9" rx="2" fill="#0A1730"/>
+        <circle cx="60" cy="70" r="2" fill="#45E0C9"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section class="section-pad" id="sobre">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <span class="eyebrow">SOBRE A SAFEZONE</span>
+        <h2 style="margin-top:14px;font-size:clamp(24px,3vw,32px);">Infraestrutura de TI sem dor de cabeça</h2>
+        <div class="about-copy" style="margin-top:18px;">
+          <p>A SafeZone IT Solutions existe para que a tecnologia da sua empresa funcione em segundo plano: estável, segura e sem surpresas. Planejamos, implantamos e damos suporte contínuo a toda a infraestrutura de rede, servidores e segurança, adaptando cada solução ao tamanho e à realidade do seu negócio.</p>
+          <p>Trabalhamos tanto com ambientes em nuvem quanto on-premise, sempre com processos claros e um time que entende tanto da parte técnica quanto do impacto disso no seu dia a dia.</p>
+        </div>
+        <ul class="check-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Atendimento direto, sem burocracia</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Preço justo e transparente</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Soluções sob medida para empresas de todos os portes</li>
+        </ul>
+      </div>
+      <div class="process-card reveal">
+        <span class="eyebrow" style="color:var(--blue-400);">COMO TRABALHAMOS</span>
+        <div class="process-step">
+          <span class="process-num">01</span>
+          <div><h3>Diagnóstico sem enrolação</h3><p>Entendemos seu ambiente atual e onde estão os riscos e gargalos.</p></div>
+        </div>
+        <div class="process-step">
+          <span class="process-num">02</span>
+          <div><h3>Implantação acompanhada</h3><p>Configuração e migração feitas de ponta a ponta, com o mínimo de impacto na operação.</p></div>
+        </div>
+        <div class="process-step">
+          <span class="process-num">03</span>
+          <div><h3>Suporte contínuo</h3><p>Acompanhamento real, com gente disponível quando você precisar.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Services ===== -->
+<section class="section-pad on-dark" id="solucoes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">O QUE FAZEMOS</span>
+      <h2>Soluções completas de infraestrutura</h2>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card reveal">
+        <div class="svc-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 32a7 7 0 0 1 .6-13.96A9.5 9.5 0 0 1 35 20.2 6 6 0 0 1 34 32H16z"/>
+            <circle cx="14" cy="40" r="2" fill="currentColor" stroke="none"/><circle cx="24" cy="42" r="2" fill="currentColor" stroke="none"/><circle cx="34" cy="40" r="2" fill="currentColor" stroke="none"/>
+            <path d="M14 40 L24 31 L34 40"/>
+          </svg>
+        </div>
+        <h3>Redes Cloud &amp; On-Premise</h3>
+        <p>Migração, configuração e estruturação de redes corporativas, em nuvem ou no seu próprio data center.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="20" width="28" height="10" rx="2.5"/>
+            <line x1="14" y1="30" x2="14" y2="35"/><line x1="20" y1="30" x2="20" y2="35"/><line x1="26" y1="30" x2="26" y2="35"/><line x1="32" y1="30" x2="32" y2="35"/>
+            <path d="M29 16a8 8 0 0 1 8 8" stroke-width="2"/><path d="M30 19.2a4.8 4.8 0 0 1 4.8 4.8" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>Switch / Router / Firewall</h3>
+        <p>Implantação de ativos de rede — switches, roteadores e firewalls — em ambientes cloud ou on-premise.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="13" y="7" width="22" height="34" rx="3"/>
+            <line x1="13" y1="18" x2="35" y2="18"/><line x1="13" y1="27" x2="35" y2="27"/>
+            <circle cx="18" cy="12.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="22.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="34" r="1.4" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <h3>Servidores Windows &amp; Linux</h3>
+        <p>Instalação e configuração de servidores robustos, prontos para sustentar a operação do seu negócio.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="11" y="7" width="20" height="27" rx="2.5"/>
+            <line x1="15.5" y1="14" x2="26.5" y2="14"/><line x1="15.5" y1="19.5" x2="26.5" y2="19.5"/><line x1="15.5" y1="25" x2="22" y2="25"/>
+            <circle cx="30" cy="32" r="7"/><path d="M27 32 l2.2 2.2 L34 29" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>Licenciamento de Software</h3>
+        <p>Gestão e licenciamento de software corporativo, sempre dentro da conformidade.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="11" y="11" width="26" height="18" rx="2.5"/>
+            <path d="M6 33 h36 l-3.2 5 H9.2 z"/>
+          </svg>
+        </div>
+        <h3>Aluguel de Equipamentos</h3>
+        <p>Impressoras e notebooks por assinatura, sem investimento inicial pesado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Partners / Tech ===== -->
+<section class="section-pad on-dark" id="parceiros" style="background:var(--navy-950); padding-top:60px;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">TECNOLOGIAS</span>
+      <h2 style="font-size:clamp(22px,2.6vw,30px);">Trabalhamos com as principais plataformas do mercado</h2>
+    </div>
+    <div class="tech-strip reveal">
+      <div class="tech-pill"><span class="mono-badge">WS</span><span class="label">Windows Server</span></div>
+      <div class="tech-pill"><span class="mono-badge">LX</span><span class="label">Linux</span></div>
+      <div class="tech-pill"><span class="mono-badge">M365</span><span class="label">Microsoft 365 &amp; Cloud</span></div>
+      <div class="tech-pill"><span class="mono-badge">NET</span><span class="label">Switches &amp; Roteadores</span></div>
+      <div class="tech-pill"><span class="mono-badge">FW</span><span class="label">Firewalls</span></div>
+    </div>
+    <p class="tech-note">Selecionamos e configuramos a tecnologia certa para cada cliente — sem prender você a uma única marca ou fornecedor.</p>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="section-pad" id="contato">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">FALE COM A GENTE</span>
+      <h2>Vamos proteger e organizar sua infraestrutura</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="console reveal">
+        <div class="console-bar"><span></span><span></span><span></span></div>
+        <div class="console-body">
+          <div class="console-line">
+            <span class="k">// whatsapp — christhiano</span>
+            <a href="https://wa.me/5511970579405" target="_blank" rel="noopener">(11) 97057-9405</a>
+          </div>
+          <div class="console-line">
+            <span class="k">// whatsapp — richard</span>
+            <a href="https://wa.me/5521996602337" target="_blank" rel="noopener">(21) 99660-2337</a>
+          </div>
+          <div class="console-line">
+            <span class="k">// e-mail — christhiano</span>
+            <a href="mailto:christhiano.sousa@safezoneitsolutions.com.br">christhiano.sousa@safezoneitsolutions.com.br</a>
+          </div>
+          <div class="console-line">
+            <span class="k">// e-mail — richard</span>
+            <a href="mailto:richard.netto@safezoneitsolutions.com.br">richard.netto@safezoneitsolutions.com.br</a>
+          </div>
+          <div class="console-line" style="margin-bottom:0;">
+            <span class="k">// domínio</span>
+            <a href="https://safezoneit.com.br" target="_blank" rel="noopener">safezoneit.com.br</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-cta reveal">
+        <h3>Iniciar uma conversa agora</h3>
+        <p>Conte o que está acontecendo na sua infraestrutura — respondemos rápido em horário comercial.</p>
+        <a class="btn btn-primary" href="https://wa.me/5511970579405" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="60,7 105.5,33.5 105.5,86.5 60,113 14.5,86.5 14.5,33.5" fill="#0E2142" stroke="#4C8CFF" stroke-width="4"/>
+            <path d="M48,58 V46 a12,12 0 0 1 24,0 V58" fill="none" stroke="#F4F7FC" stroke-width="8" stroke-linecap="round"/>
+            <rect x="40" y="56" width="40" height="34" rx="7" fill="#F4F7FC"/>
+            <circle cx="60" cy="70" r="3" fill="#45E0C9"/>
+          </svg>
+          <span class="footer-logo-text">SAFEZONE IT SOLUTIONS</span>
+        </div>
+        <p class="footer-tagline">Infraestrutura de redes, servidores e segurança — em nuvem ou on-premise.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <a href="#sobre">Sobre</a>
+          <a href="#solucoes">Soluções</a>
+          <a href="#parceiros">Tecnologias</a>
+          <a href="#contato">Contato</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <a href="https://wa.me/5511970579405" target="_blank" rel="noopener">(11) 97057-9405</a>
+          <a href="https://wa.me/5521996602337" target="_blank" rel="noopener">(21) 99660-2337</a>
+          <a href="mailto:christhiano.sousa@safezoneitsolutions.com.br">christhiano.sousa@safezoneitsolutions.com.br</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> SafeZone IT Solutions. Todos os direitos reservados.</span>
+      <span>safezoneit.com.br</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const navToggle = document.getElementById('navToggle');
+  const drawer = document.getElementById('mobileDrawer');
+  navToggle.addEventListener('click', () => {
+    const isOpen = drawer.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    drawer.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+    // Safety net: if anything stays unrevealed after load (e.g. fonts shifting layout), force it visible.
+    window.addEventListener('load', () => {
+      setTimeout(() => revealEls.forEach(el => el.classList.add('in')), 2500);
+    });
+  }
+</script>
+</body>
+</html>
